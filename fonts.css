@@ -1,0 +1,18 @@
+/* Local font imports — vendored via @fontsource. Avoids external CDN. */
+@import url("./node_modules/@fontsource/cormorant-garamond/300.css");
+@import url("./node_modules/@fontsource/cormorant-garamond/300-italic.css");
+@import url("./node_modules/@fontsource/cormorant-garamond/400.css");
+@import url("./node_modules/@fontsource/cormorant-garamond/400-italic.css");
+@import url("./node_modules/@fontsource/cormorant-garamond/500.css");
+
+@import url("./node_modules/@fontsource/inter/300.css");
+@import url("./node_modules/@fontsource/inter/400.css");
+@import url("./node_modules/@fontsource/inter/500.css");
+@import url("./node_modules/@fontsource/inter/600.css");
+
+@import url("./node_modules/@fontsource/jetbrains-mono/400.css");
+@import url("./node_modules/@fontsource/jetbrains-mono/500.css");
+
+@import url("./node_modules/@fontsource/noto-naskh-arabic/400.css");
+@import url("./node_modules/@fontsource/noto-naskh-arabic/500.css");
+@import url("./node_modules/@fontsource/noto-naskh-arabic/600.css");

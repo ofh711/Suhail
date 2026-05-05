@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Suhail · Render</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="./fonts.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 2160px; height: 3840px;
+    background: #03070E;
+    overflow: hidden;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  /* Render-mode canvas — pinned at exact output dimensions, no chrome */
+  #render-canvas {
+    position: fixed;
+    left: 0; top: 0;
+    width: 2160px; height: 3840px;
+    overflow: hidden;
+    background: #03070E;
+  }
+</style>
+</head>
+<body>
+<div id="render-canvas"></div>
+
+<script src="./node_modules/react/umd/react.production.min.js"></script>
+<script src="./node_modules/react-dom/umd/react-dom.production.min.js"></script>
+<script src="./node_modules/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel" src="animations.jsx"></script>
+<script type="text/babel" src="scenes/tokens.jsx"></script>
+<script type="text/babel" src="scenes/primitives.jsx"></script>
+<script type="text/babel" src="scenes/scene1-opening.jsx"></script>
+<script type="text/babel" src="scenes/scene2-wordmark.jsx"></script>
+<script type="text/babel" src="scenes/scene3-promise.jsx"></script>
+<script type="text/babel" src="scenes/scene4-essence.jsx"></script>
+<script type="text/babel" src="scenes/scene5-practices.jsx"></script>
+<script type="text/babel" src="scenes/scene6-standard.jsx"></script>
+<script type="text/babel" src="scenes/scene7-signoff.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+  // RENDER MODE
+  // ────────────────────────────────────────────────────────────────────
+  // Bypasses Stage's RAF loop / chrome / playback bar. Renders directly
+  // into a 2160×3840 canvas, exposes window.__seek(seconds) to drive the
+  // playhead synchronously, and signals window.__ready when fonts are
+  // loaded and React has mounted. The host (puppeteer) drives the clock.
+
+  const DURATION = 52;
+
+  function RenderRoot() {
+    const [time, setTime] = React.useState(0);
+
+    React.useEffect(() => {
+      window.__seek = (t) => setTime(Math.max(0, Math.min(DURATION, t)));
+    }, []);
+
+    const ctx = React.useMemo(
+      () => ({ time, duration: DURATION, playing: false }),
+      [time]
+    );
+
+    return (
+      <div style={{
+        position: 'absolute',
+        left: 0, top: 0,
+        width: CANVAS_W, height: CANVAS_H,
+        background: Suhail.navyDeep,
+        overflow: 'hidden',
+      }}>
+        <TimelineContext.Provider value={ctx}>
+          <Sprite start={0}     end={6.6}><SceneOpening /></Sprite>
+          <Sprite start={6.5}   end={12.6}><SceneWordmark /></Sprite>
+          <Sprite start={12.5}  end={19.1}><ScenePromise /></Sprite>
+          <Sprite start={19.0}  end={25.6}><SceneEssence /></Sprite>
+          <Sprite start={25.5}  end={38.6}><ScenePractices /></Sprite>
+          <Sprite start={38.5}  end={44.6}><SceneStandard /></Sprite>
+          <Sprite start={44.5}  end={52.1}><SceneSignoff /></Sprite>
+        </TimelineContext.Provider>
+      </div>
+    );
+  }
+
+  const root = ReactDOM.createRoot(document.getElementById('render-canvas'));
+  root.render(<RenderRoot />);
+
+  // Signal readiness once fonts have loaded AND we've drawn at least one frame
+  (async () => {
+    try { await document.fonts.ready; } catch {}
+    // Two RAFs to be safe — first to flush layout, second to paint
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    window.__ready = true;
+  })();
+</script>
+</body>
+</html>

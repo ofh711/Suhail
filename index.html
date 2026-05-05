@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Suhail · Company Profile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="./fonts.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    background: #03070E;
+    overflow: hidden;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  #root { position: fixed; inset: 0; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="./node_modules/react/umd/react.development.js"></script>
+<script src="./node_modules/react-dom/umd/react-dom.development.js"></script>
+<script src="./node_modules/@babel/standalone/babel.min.js"></script>
+
+<!-- Animation engine -->
+<script type="text/babel" src="animations.jsx"></script>
+
+<!-- Design tokens & shared primitives -->
+<script type="text/babel" src="scenes/tokens.jsx"></script>
+<script type="text/babel" src="scenes/primitives.jsx"></script>
+
+<!-- Seven scenes -->
+<script type="text/babel" src="scenes/scene1-opening.jsx"></script>
+<script type="text/babel" src="scenes/scene2-wordmark.jsx"></script>
+<script type="text/babel" src="scenes/scene3-promise.jsx"></script>
+<script type="text/babel" src="scenes/scene4-essence.jsx"></script>
+<script type="text/babel" src="scenes/scene5-practices.jsx"></script>
+<script type="text/babel" src="scenes/scene6-standard.jsx"></script>
+<script type="text/babel" src="scenes/scene7-signoff.jsx"></script>
+
+<!-- App shell -->
+<script type="text/babel" data-presets="env,react">
+  // 52-second 9:16 4K (2160 × 3840) company profile film for Suhail.
+  //
+  // Scene boundaries:
+  //  0.0  →  6.6   Scene 1 — Night sky, Canopus emerging
+  //  6.5  → 12.6   Scene 2 — Wordmark: Suhail / سُهَيْل / Suheyl
+  // 12.5  → 19.1   Scene 3 — Brand promise on cream paper
+  // 19.0  → 25.6   Scene 4 — Essence: who we are, where we are
+  // 25.5  → 38.6   Scene 5 — Five practices ledger
+  // 38.5  → 44.6   Scene 6 — The standard: quality enforced by protocol
+  // 44.5  → 52.1   Scene 7 — Sign-off: tagline, Baghdad, MMXXVI
+
+  const DURATION = 52;
+
+  function App() {
+    return (
+      <Stage
+        width={CANVAS_W}
+        height={CANVAS_H}
+        duration={DURATION}
+        background={Suhail.navyDeep}
+        loop={true}
+        autoplay={true}
+        persistKey="suhail-profile"
+      >
+        <Sprite start={0}     end={6.6}>
+          <SceneOpening />
+        </Sprite>
+        <Sprite start={6.5}   end={12.6}>
+          <SceneWordmark />
+        </Sprite>
+        <Sprite start={12.5}  end={19.1}>
+          <ScenePromise />
+        </Sprite>
+        <Sprite start={19.0}  end={25.6}>
+          <SceneEssence />
+        </Sprite>
+        <Sprite start={25.5}  end={38.6}>
+          <ScenePractices />
+        </Sprite>
+        <Sprite start={38.5}  end={44.6}>
+          <SceneStandard />
+        </Sprite>
+        <Sprite start={44.5}  end={52.1}>
+          <SceneSignoff />
+        </Sprite>
+      </Stage>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
